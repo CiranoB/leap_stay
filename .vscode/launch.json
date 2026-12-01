@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Collect hostel prices",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "scraper",
+            "python": "${workspaceFolder}/data/.venv/bin/python",
+            "cwd": "${workspaceFolder}/data",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "preLaunchTask": "uv: sync scraper",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/leap_stay:cached
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/leap_stay
+      SPRING_DATASOURCE_USERNAME: leap_stay
+      SPRING_DATASOURCE_PASSWORD: leap_stay_local
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:19-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: leap_stay
+      POSTGRES_USER: leap_stay
+      POSTGRES_PASSWORD: leap_stay_local
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leap_stay -d leap_stay"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres-data:

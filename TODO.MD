@@ -1,0 +1,5 @@
+- Certify wait period
+- Include ID of the spec
+- Devcontainer usage of UV
+- Pre commit (base in the folder that were changed)
+- 

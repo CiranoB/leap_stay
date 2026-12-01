@@ -75,7 +75,7 @@ Not needed: this change affects database and scraper behavior only.
 
 ## Notes and code references
 
-- [Architecture](../../docs/ARCH.MD) and [existing price-search specification](../hostel-price-scraper/spec.md).
+- [Architecture](../../docs/ARCH.MD) and [existing price-search specification](../00003_hostel-price-scraper/spec.md).
 - [Destination migration](../../backend/leap-stay/src/main/resources/db/migration/V1__create_destinations.sql).
 - [Current price-history migration](../../backend/leap-stay/src/main/resources/db/migration/V3__create_hostel_prices.sql).
 - [Scraper domain](../../data/scraper/domain.py), [provider integration](../../data/scraper/hostelworld.py), and [persistence](../../data/scraper/storage.py).

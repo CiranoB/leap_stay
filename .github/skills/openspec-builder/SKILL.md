@@ -16,8 +16,9 @@ Use this workflow for each feature. Keep the language simple and direct. Track t
 
 ## 2. Register the specification
 
-- Create a feature folder under `specs/`, using a short lowercase kebab-case name.
-- Copy `specs/TEMPLATE.md` to `specs/<feature-name>/spec.md` and fill it in.
+- Create a feature folder under `specs/` named `<ID>_<feature-name>`, using a five-digit ID and a short lowercase kebab-case feature name.
+- Assign the next sequential ID after the highest existing specification ID, zero-padded to five digits. Do not reuse IDs.
+- Copy `specs/TEMPLATE.md` to `specs/<ID>_<feature-name>/spec.md` and fill it in.
 - Include the goal, scope, user-visible behavior, acceptance criteria, edge cases, and a test plan.
 - Link to relevant source files and tests. Do not copy implementation details into the spec when they can change in code.
 - Treat code as the source of truth for exact technical details, including enum members, constants, routes, and data shapes. Refer to the relevant code location instead of repeating its values in the spec.
